@@ -2,7 +2,7 @@
 
 Speed control of a DC motor with a PID controller, modelled in MATLAB/Simulink: a 100 rad/s step reference is tracked with a second-order motor model and no overshoot.
 
-![DC motor speed control block diagram](dc-motor-block-diagram.png)
+![DC Motor PID Control model open in Simulink](dc-motor-model.jpg)
 
 ## Overview
 
@@ -48,9 +48,13 @@ Sign convention: the reference enters the `Sum` block's + port and the measured 
 
 ## Results
 
-![DC motor speed response](dc-motor-response.png)
+![DC motor speed response](dc-motor-response.jpg)
 
-*Response reproduced from the model's own parameters and controller gains. It is a re-plot of the simulated behaviour, not a screenshot taken inside MATLAB; running `dc_motor_pid_control.m` produces the real MATLAB figure from the model.*
+*Response plotted in MATLAB from this model's simulation.*
+
+![Motor speed in the Scope](dc-motor-scope.jpg)
+
+*Scope output from the same run.*
 
 The motor accelerates smoothly from rest, reaches the 100 rad/s reference in about 1.3 s, and holds it with no overshoot.
 
@@ -60,10 +64,11 @@ The motor accelerates smoothly from rest, reaches the 100 rad/s reference in abo
 | --- | --- |
 | `DC_Motor_PID_Control.slx` | Simulink model |
 | `dc_motor_pid_control.m` | Script that rebuilds the model, simulates it and plots the response |
-| `dc-motor-block-diagram.png` | Block diagram of the model |
-| `dc-motor-response.png` | Response figure |
+| `dc-motor-model.jpg` | Model open in Simulink |
+| `dc-motor-response.jpg` | Response figure |
+| `dc-motor-scope.jpg` | Scope output |
 
-GitHub cannot preview Simulink files, which is why the block diagram is included as an image.
+GitHub cannot preview Simulink files, which is why a screenshot of the model is included above.
 
 ## How to run
 
@@ -72,3 +77,4 @@ Requires MATLAB with Simulink (base Simulink only, no extra toolboxes).
 **Option 1, open the model:** open `DC_Motor_PID_Control.slx` in Simulink and press Run. The speed trace appears in `Scope` and is logged as `speed_data`.
 
 **Option 2, rebuild from script:** put the folder on the MATLAB path and run `dc_motor_pid_control.m`. The script computes the motor transfer function from J, b, K, R and L, builds the model, simulates it and plots the speed against the reference. Note that it deletes and recreates `DC_Motor_PID_Control.slx` as part of the build.
+
